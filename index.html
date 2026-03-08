@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Bagus & Nisak</title>
+
+  <meta name="description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.">
+  <meta name="keywords" content="Wedding Invitation, Bagus & Nisak">
+  <meta name="author" content="Invitation">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="The Wedding of Bagus & Nisak">
+  <meta property="og:title" content="The Wedding of Bagus & Nisak">
+  <meta property="og:description" content="Tanpa mengurangi rasa hormat, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di acara pernikahan kami.">
+  <meta property="og:url" content="https://the-wedding-of-bagus-and-nisak.netlify.app">
+  <link rel="canonical" href="https://the-wedding-of-bagus-and-nisak.netlify.app">
+
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --text-top: 88%;  /*guest name ubah, ke atas kecil, kebawah besar*/
+      --text-left: 50%;  /*geser kiri kecil, geser kanan besar*/
+      --button-bottom: 8%;  /*open button ubah, ke atas besar, kebawah kecil*/
+      --button-left: 50%;/* ke kiri kecil, ke kanan besar*/
+      --primary-color: #0e2d70;
+      --secondary-color: #fff;
+      --text-color: #0e2d70;
+      --font-primary: 'Eb Garamond', sans-serif;
+    }
+      .guest-line {
+    text-align: center;
+    white-space: nowrap; /* supaya 1 baris */
+  }
+  
+  .dear-text {
+    font-family: 'EB Garamond', serif;
+    font-size: 15px; /* ubah sesuai mau */
+    display: block;  /* supaya di atas nama */
+    margin-bottom: 4px;
+  }
+  
+  #guestName {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px; /* ukuran nama */
+    font-weight: bold ;
+    white-space: nowrap; /* supaya tidak turun baris */
+  }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background-color: var(--secondary-color);
+      font-family: var(--font-primary);
+      overflow: hidden;
+    }
+
+    #cover-page {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image: url('cover.jpg');
+      background-size: cover;
+      background-position: center;
+      z-index: 1000;
+      transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+    }
+    
+    .invite-wrapper {
+      position: absolute;
+      top: var(--text-top);
+      left: var(--text-left);
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .cover-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .text-overlay {
+      color: var(--text-color);
+      text-align: center;
+      padding: 10px 20px;
+      white-space: nowrap;
+      color: var(--text-color);
+      font-size: 15px;  /*ubah ukuran*/
+      font-weight: ;
+      text-transform: none;
+      text-align: center;
+      background: 0;
+      padding: 10px 20px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .open-button {
+      padding: 4px 28px;
+      background-color: var(--primary-color);
+      color: #fff;
+      border: none;
+      border-radius: 45px;
+      box-shadow: 0 4px 10px;
+      cursor: pointer;
+      letter-spacing: 1px;
+      font-size: 13px;
+      text-transform: uppercase;
+      font-family: 'EB Garamond', serif !important;
+      white-space: nowrap;
+    }
+
+    .open-button:hover {
+      background-color: #0e2d70;
+    }
+
+    @media (max-width: 480px) {
+      .text-overlay { font-size: 17px; }
+      .open-button { padding: 8px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik -->
+  <audio id="audioPlayer" loop preload="auto">
+    <source src="musik1.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio.
+  </audio>
+
+  <!-- Cover -->
+<div id="cover-page">
+  <div class="cover-content">
+
+    <div class="invite-wrapper">
+      <div class="text-overlay">
+        <div id="dearLabel"></div>
+      </div>
+
+      <button id="openButton" class="open-button">
+        BUKA UNDANGAN
+      </button>
+    </div>
+
+  </div>
+</div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const guestNameParam = params.get('to');
+      const guestName = document.getElementById('guestName');
+      const openButton = document.getElementById('openButton');
+      const audio = document.getElementById('audioPlayer');
+      const cover = document.getElementById('cover-page');
+
+      if (guestNameParam) {
+        guestName.textContent = decodeURIComponent(guestNameParam.replace(/\+/g, ' '));
+      }
+
+      openButton.addEventListener('click', () => {
+        // mulai musik (karena user klik tombol → aman di iPhone)
+        audio.play().catch(err => console.warn("Autoplay gagal:", err));
+
+        // buka canva di tab baru (aman di iPhone)
+        const canvaURL = "https://bagusweddingtrial.my.canva.site/bagusnisakwedding";
+        const link = document.createElement('a');
+        link.href = canvaURL;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+    });
+  </script>
+
+</body>
+</html>
